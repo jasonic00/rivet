@@ -10,7 +10,7 @@ COPY examples/ examples/
 RUN pip install --no-cache-dir .
 
 COPY examples/hook-wiring.json hook-wiring.json
-COPY examples/authority-matrix.json authority-matrix.json
+COPY examples/sample-auth-matrix.json authority-matrix.json
 
 RUN mkdir -p /app/audit /app/.rivet
 RUN rivet baseline

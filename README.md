@@ -100,8 +100,8 @@ Agent Process
 │  │ green/      │  │  hook 2 ──→ ✗  │  │
 │  │ yellow/     │  │  hook 3 ──→ ─  │  │
 │  │ red         │  │  (short-circuit│  │
-│  └──────┴─────┘  │   on first ✗)  │  │
-│         │        └────────┴───────┘  │
+│  └──────┬─────┘  │   on first ✗)  │  │
+│         │        └────────┬───────┘  │
 │         ▼                 ▼          │
 │  ┌────────────┐  ┌────────────────┐  │
 │  │ Integrity   │  │ Audit Trail    │  │

@@ -47,31 +47,21 @@ if re.search(r"git\s+push\s.*--force", cmd):
 
 ```bash
 #!/usr/bin/env bash
-# Block writes to /etc
 set -euo pipefail
-
-PAYLOAD=$(cat)
-FILE_PATH=$(echo "$PAYLOAD" | python3 -c "import sys,json; print(json.load(sys.stdin).get('payload',{}).get('file_path',''))")
-
-if [[ "$FILE_PATH" == /etc/* ]]; then
-    echo "Blocked: write to /etc requires human approval"
-    exit 1
-fi
+FILE_PATH=$(cat | python3 -c "import sys,json; print(json.load(sys.stdin).get('payload',{}).get('file_path',''))")
+[[ "$FILE_PATH" == /etc/* ]] && { echo "Blocked: write to /etc"; exit 1; }
 ```
 
 ## Example: Node.js
 
 ```javascript
 #!/usr/bin/env node
-// Block outbound HTTP to non-allowlisted domains
 const data = JSON.parse(require("fs").readFileSync("/dev/stdin", "utf8"));
 const cmd = (data.payload || data).command || "";
-
 const ALLOWED = ["api.github.com", "registry.npmjs.org"];
-const urlMatch = cmd.match(/https?:\/\/([^\/\s]+)/);
-
-if (urlMatch && !ALLOWED.includes(urlMatch[1])) {
-  console.log(`Blocked: outbound request to ${urlMatch[1]} not in allowlist`);
+const m = cmd.match(/https?:\/\/([^\/\s]+)/);
+if (m && !ALLOWED.includes(m[1])) {
+  console.log(`Blocked: outbound request to ${m[1]} not in allowlist`);
   process.exit(1);
 }
 ```
