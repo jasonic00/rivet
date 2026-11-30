@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "default_level": "red",
+  "scopes": {
+    "default": {
+      "green": ["read-file", "search", "list-directory", "run-tests", "git-status", "git-log"],
+      "yellow": ["write-file", "run-command", "git-commit", "install-package"],
+      "red": ["deploy", "spend-money", "delete-data", "modify-credentials", "force-push", "modify-governance"]
+    },
+    "ci": {
+      "green": ["read-file", "run-tests", "build"],
+      "yellow": ["deploy-staging"],
+      "red": ["deploy-production", "modify-credentials", "spend-money"]
+    }
+  }
+}

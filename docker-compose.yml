@@ -1,0 +1,15 @@
+services:
+  rivet-sidecar:
+    build: .
+    ports:
+      - "127.0.0.1:18790:18790"
+    environment:
+      - RIVET_ADMIN_TOKEN=${RIVET_ADMIN_TOKEN:?RIVET_ADMIN_TOKEN must be set}
+    volumes:
+      - ./audit:/app/audit
+      - ./hooks:/app/hooks
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18790/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

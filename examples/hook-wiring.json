@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "hooks": [
+    {
+      "id": "credential-guard",
+      "event": "PreToolUse",
+      "matcher": "Bash|Read",
+      "script": "credential_guard.py",
+      "timeout": 5
+    },
+    {
+      "id": "file-protection",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "script": "file_protection.py",
+      "timeout": 5
+    },
+    {
+      "id": "deployment-gate",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "deployment_gate.py",
+      "timeout": 5
+    },
+    {
+      "id": "spending-guard",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "spending_guard.py",
+      "timeout": 5
+    },
+    {
+      "id": "data-exfil-guard",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "data_exfil_guard.py",
+      "timeout": 5
+    }
+  ]
+}

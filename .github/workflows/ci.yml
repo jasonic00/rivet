@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]" || pip install -e .
+      - run: pip install pytest
+      - run: python -m pytest tests/ -v
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - run: python -m rivet.demo
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t rivet:test .
+      - run: |
+          docker run -d --name rivet-test -p 18790:18790 rivet:test
+          sleep 3
+          curl -sf http://localhost:18790/health | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['status'] in ('healthy','degraded'), f'bad status: {d}'; print('Health check passed:', d['status'])"
+          docker stop rivet-test

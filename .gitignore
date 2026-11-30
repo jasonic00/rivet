@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.rivet/
+audit/
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.promptcellar/
