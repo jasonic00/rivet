@@ -15,7 +15,7 @@ path = payload.get("file_path", "")
 PROJECT_ROOT = os.environ.get("RIVET_PROJECT_ROOT", os.getcwd())
 
 PROTECTED_DIRS = ["hooks"]
-PROTECTED_FILES = ["baseline.json", "hook-wiring.json", "rivet.json"]
+PROTECTED_FILES = ["baseline.json", "hook-wiring.json", "rivet.json", "sample-auth-matrix.json"]
 PROTECTED_PREFIXES = [".rivet/"]
 
 if path:
