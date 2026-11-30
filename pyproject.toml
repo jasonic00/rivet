@@ -25,4 +25,4 @@ classifiers = [
 rivet = "rivet.cli:main"
 
 [project.urls]
-Repository = "https://github.com/mipius/rivet"
+Repository = "https://github.com/jasonic00/rivet"
