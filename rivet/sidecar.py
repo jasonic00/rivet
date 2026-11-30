@@ -240,7 +240,7 @@ class Handler(BaseHTTPRequestHandler):
     def _handle_integrity_baseline(self):
         token = self.headers.get("X-Rivet-Admin-Token", "")
         expected = os.environ.get("RIVET_ADMIN_TOKEN", "")
-        if not expected or token != expected:
+        if not expected or not hmac.compare_digest(token, expected):
             self._send_json({"error": "unauthorized"}, 401)
             return
         count = integrity.create_baseline(

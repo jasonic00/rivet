@@ -1,0 +1,10 @@
+pyproject.toml
+Dockerfile
+docker-compose.yml
+tests/
+docs/
+.github/
+.git/
+.rivet/
+audit/
+*.egg-info/

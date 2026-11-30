@@ -1,0 +1,1 @@
+# No external dependencies — Rivet uses only the Python stdlib
