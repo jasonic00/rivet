@@ -24,5 +24,8 @@ classifiers = [
 [project.scripts]
 rivet = "rivet.cli:main"
 
+[tool.hatch.build.targets.wheel]
+packages = ["rivet"]
+
 [project.urls]
 Repository = "https://github.com/jasonic00/rivet"
